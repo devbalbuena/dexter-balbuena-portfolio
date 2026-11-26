@@ -2,16 +2,42 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
 
 interface HeroPortraitProps {
   hasPhoto: boolean;
 }
 
+const MASCOT_TIPS = [
+  {
+    headline: "9 Excel Workbooks Ready!",
+    subtext: "• Click for next tip",
+  },
+  {
+    headline: "US • UK • AU Shift Overlap",
+    subtext: "• 11 PM – 6 AM PHT Live",
+  },
+  {
+    headline: "Shopify & Matrixify Ops",
+    subtext: "• Zero-error SKU imports",
+  },
+  {
+    headline: "Hi, I'm Dexter's Ops Guide!",
+    subtext: "• Ready for 48h trial task",
+  },
+] as const;
+
 export function HeroPortrait({ hasPhoto }: HeroPortraitProps) {
   const shouldReduceMotion = useReducedMotion();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = React.useState(false);
+  const [tipIndex, setTipIndex] = React.useState(0);
+
+  const cycleTip = () => {
+    setTipIndex((prev) => (prev + 1) % MASCOT_TIPS.length);
+  };
+
+  const activeTip = MASCOT_TIPS[tipIndex];
 
   // Normalized mouse coordinates (-0.5 to 0.5) for 3D tilt
   const x = useMotionValue(0);
@@ -257,8 +283,10 @@ export function HeroPortrait({ hasPhoto }: HeroPortraitProps) {
         </span>
       </motion.div>
 
-      {/* Interactive Floating Mascot Companion (Waving Beaver) */}
-      <motion.div
+      {/* Interactive Floating Mascot Companion (Waving Beaver with Clickable Tip Cycling) */}
+      <motion.button
+        type="button"
+        onClick={cycleTip}
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 12 }}
         animate={
           shouldReduceMotion
@@ -278,20 +306,12 @@ export function HeroPortrait({ hasPhoto }: HeroPortraitProps) {
                 y: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
               }
         }
-        whileHover={shouldReduceMotion ? {} : { scale: 1.08, rotate: [0, -2, 2, 0] }}
-        whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
-        className="absolute -bottom-5 -left-3 sm:-bottom-6 sm:-left-6 z-30 flex items-end gap-2 cursor-pointer group"
-        aria-label="Dexter's friendly beaver mascot"
+        whileHover={shouldReduceMotion ? {} : { scale: 1.06, rotate: [0, -2, 2, 0] }}
+        whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
+        className="absolute -bottom-5 -left-3 sm:-bottom-6 sm:-left-6 z-30 flex items-end gap-2 cursor-pointer group text-left focus:outline-none"
+        aria-label={`Dexter's friendly beaver mascot: ${activeTip.headline}. Click for next operational tip.`}
       >
-        <div className="relative">
-          {/* Mascot Speech Bubble */}
-          <div className="absolute -top-9 left-2 sm:left-4 whitespace-nowrap rounded-full bg-white/95 px-3 py-1 shadow-md border border-[#ebdccb] text-[11px] font-mono font-semibold text-[#8c532b] backdrop-blur-xs transition-all duration-300 group-hover:scale-105 group-hover:border-[#8c532b] flex items-center gap-1.5 pointer-events-none">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Hi, welcome!</span>
-            {/* Speech bubble pointer */}
-            <span className="absolute -bottom-1 left-4 h-2 w-2 rotate-45 border-r border-b border-[#ebdccb] bg-white" />
-          </div>
-
+        <div className="relative flex items-end">
           {/* Mascot Image */}
           <div className="relative h-24 w-28 sm:h-28 sm:w-32 drop-shadow-[0_12px_18px_rgba(24,18,13,0.18)] transition-transform duration-300">
             <Image
@@ -303,8 +323,37 @@ export function HeroPortrait({ hasPhoto }: HeroPortraitProps) {
               priority
             />
           </div>
+
+          {/* Interactive Speech Bubble Card (Matches Option B Visualizer) */}
+          <div className="relative -ml-3 mb-3 sm:mb-4 rounded-2xl bg-white/95 px-3.5 py-2 shadow-lg border border-[#ebdccb] backdrop-blur-xs transition-all duration-300 group-hover:border-[#8c532b] group-hover:shadow-xl min-w-[175px] sm:min-w-[195px]">
+            {/* Speech bubble left pointer triangle */}
+            <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-l border-b border-[#ebdccb] bg-white group-hover:border-[#8c532b] transition-colors" />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={tipIndex}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.16 }}
+                className="space-y-0.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] sm:text-xs font-extrabold text-stone-900 leading-tight">
+                    {activeTip.headline}
+                  </span>
+                  <span className="text-[9px] font-mono font-bold text-[#8c532b] bg-[#faf5ee] px-1.5 py-0.2 rounded border border-[#ebdccb]">
+                    {tipIndex + 1}/{MASCOT_TIPS.length}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 text-[10px] font-mono font-semibold text-[#8c532b]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <span>{activeTip.subtext.replace(/^•\s*/, "")}</span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-      </motion.div>
+      </motion.button>
     </div>
   );
 }
