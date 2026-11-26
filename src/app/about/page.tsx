@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { 
@@ -183,15 +184,26 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Transparency Guarantee Callout Card */}
-          <div className="rounded-xl border border-[#e8ded3] bg-[#f9f6f2] p-4 text-xs font-mono text-stone-600 space-y-1 max-w-2xl shadow-2xs">
-            <p className="font-bold text-[#8c532b] flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4" /> [TRANSPARENCY GUARANTEE]
-            </p>
-            <p className="leading-relaxed">
-              I have no paying clients yet. I believe in earning client trust through verified work samples, 
-              disciplined execution, and transparent capabilities rather than inflating claims or faking metrics.
-            </p>
+          {/* Transparency Guarantee Callout Card with Standing Beaver Mascot */}
+          <div className="rounded-2xl border border-[#e8ded3] bg-gradient-to-r from-[#f9f6f2] via-[#fcfaf7] to-[#f5ede3] p-4 sm:p-5 text-xs font-mono text-stone-600 max-w-2xl shadow-2xs flex items-center gap-4">
+            <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 drop-shadow-sm">
+              <Image
+                src="/images/mascot/beaver-standing.webp"
+                alt="Dexter's standing beaver mascot"
+                fill
+                sizes="80px"
+                className="object-contain"
+              />
+            </div>
+            <div className="space-y-1.5 min-w-0">
+              <p className="font-bold text-[#8c532b] flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 shrink-0" /> [TRANSPARENCY GUARANTEE]
+              </p>
+              <p className="leading-relaxed text-stone-700 font-sans text-xs sm:text-[13px]">
+                I have no paying clients yet. I believe in earning client trust through <strong>9 verified Excel workbooks</strong>, 
+                disciplined execution, and transparent capabilities rather than inflating claims or faking metrics.
+              </p>
+            </div>
           </div>
         </div>
 

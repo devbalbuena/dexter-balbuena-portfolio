@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 interface FaqItem {
   question: string;
@@ -69,6 +71,34 @@ export function FaqSection() {
             <p className="text-sm text-stone-600 leading-relaxed max-w-md">
               Clear, upfront answers on e-commerce platforms, spreadsheet automation, organic Pinterest reach, and secure onboarding.
             </p>
+
+            {/* Standing Beaver Mascot — Zero-Babysitting Guarantee Card */}
+            <div className="mt-5 rounded-2xl border border-[#ebdccb] bg-gradient-to-br from-[#faf6f0] via-white to-[#f5ece1] p-4 shadow-2xs flex items-center gap-3.5 max-w-md">
+              <div className="relative h-16 w-16 sm:h-18 sm:w-18 shrink-0 drop-shadow-sm">
+                <Image
+                  src="/images/mascot/beaver-standing.webp"
+                  alt="Dexter's standing beaver mascot companion"
+                  fill
+                  sizes="72px"
+                  className="object-contain"
+                />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-200/80 px-2 py-0.5 rounded-full">
+                  <ShieldCheck className="h-3 w-3 text-emerald-700" />
+                  Zero-Babysitting Guarantee
+                </div>
+                <p className="text-xs text-stone-700 leading-snug font-medium">
+                  Want to test my workflow first? Start with a 48-hour trial task or spreadsheet audit.
+                </p>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#8c532b] hover:text-[#6e4020] hover:underline pt-0.5"
+                >
+                  Request a Trial Task <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Sleek Accordion */}
