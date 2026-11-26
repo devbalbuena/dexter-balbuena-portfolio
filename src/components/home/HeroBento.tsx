@@ -122,7 +122,7 @@ export function HeroBento() {
                   </div>
                 </Link>
 
-                {/* Proof Card 3: 6 Excel Systems & ERP */}
+                {/* Proof Card 3: 9 Excel Systems & ERP */}
                 <Link
                   href="/work"
                   className="group rounded-2xl bg-white border border-[#ebdccb] p-3 shadow-2xs hover:border-[#8c532b] hover:shadow-md transition-all block"
@@ -134,10 +134,10 @@ export function HeroBento() {
                     <ArrowUpRight className="h-3.5 w-3.5 text-stone-400 group-hover:text-[#8c532b] transition-colors" />
                   </div>
                   <div className="text-sm sm:text-base font-extrabold text-stone-900 leading-tight">
-                    6 Workbooks + ERP
+                    9 Workbooks + ERP
                   </div>
                   <div className="text-[10.5px] font-mono text-stone-600 font-semibold mt-0.5">
-                    Inventory, QA &amp; Orders
+                    Shopify, Inventory &amp; QA
                   </div>
                 </Link>
               </div>
